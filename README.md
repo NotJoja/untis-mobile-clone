@@ -29,4 +29,4 @@ Handy URL options: `?demo`, `?theme=dark|light`, `?date=YYYY-MM-DD`, `?admin=1`.
 
 ## Files
 `public/app.js` UI and routing · `public/api.js` demo + WebUntis data · `public/data.js` demo data · `public/styles.css` ·
-`assets/icon.svg` app icon source · `tools/preview.js` static preview server.
+`assets/icon.svg` app icon source (`python tools/make-icons.py` regenerates the Android icons) · `tools/preview.js` static preview server.

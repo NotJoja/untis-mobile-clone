@@ -264,14 +264,15 @@ a { color: inherit; text-decoration: none; }
 .mlist { background: var(--card); box-shadow: var(--card-shadow); }
 .msg { display: flex; width: 100%; height: 82.5px; padding: 14px 0 0 28px; position: relative; overflow: hidden; }
 .msg + .msg::before { content: ''; position: absolute; top: 0; left: 67px; right: 0; border-top: 1px solid var(--sep); }
-.avatar { width: 39px; height: 39px; border-radius: 50%; background: var(--avatar); color: #fff; font-size: 16px; display: grid; place-items: center; flex: none; }
+.avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+.avatar { overflow: hidden; width: 39px; height: 39px; border-radius: 50%; background: var(--avatar); color: #fff; font-size: 16px; display: grid; place-items: center; flex: none; }
 .msg .mb { flex: 1; min-width: 0; padding-left: 8px; position: relative; }
 .msg .from { font-size: 15.6px; line-height: 22px; max-width: calc(100% - 90px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .msg .dt { position: absolute; right: 14px; top: 4px; font-size: 12px; color: var(--muted); }
 .msg .sub { font-size: 12.2px; line-height: 16.6px; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 60px; color: var(--text); }
 :root[data-theme="dark"] .msg .sub { color: #fff; }
 .msg .pre { font-size: 12.2px; line-height: 16.6px; color: var(--muted); height: 20.4px; overflow: hidden; padding-right: 60px; }
-.msg .clip { position: absolute; right: 12px; top: 28px; width: 19px; height: 19px; color: var(--icon); }
+.msg .clip { position: absolute; right: 12px; top: 22.700px; width: 19px; height: 19px; color: var(--icon); }
 .msg .clip svg { width: 100%; height: 100%; stroke-width: 1.4; }
 .msg.unread .from, .msg.unread .sub { font-weight: 700; }
 .mdetail .banner { background: #d0d2d6; color: #111; font-size: 12.3px; font-weight: 500; height: 24px; line-height: 24px; padding: 0 23px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: none; }
@@ -282,8 +283,10 @@ a { color: inherit; text-decoration: none; }
 :root[data-theme="dark"] .mdetail .meta .f b, :root[data-theme="dark"] .mdetail .meta .r { color: #c6ccd4; }
 .mdetail h2 { font-size: 17.5px; font-weight: 500; line-height: 20.5px; margin: 18px 0 0; letter-spacing: -.1px; }
 :root[data-theme="dark"] .mdetail h2 { color: #dfe3ea; }
-.mdetail .att { margin: 36px 0 0; height: 42px; border: 1.5px solid var(--muted); border-radius: 21px; display: flex; align-items: center; padding: 0 20px; gap: 22px; font-size: 14.9px; width: 100%; }
-.mdetail .att svg { width: 20px; height: 20px; }
+.mdetail .att { margin: 36px -7px 0; height: 42px; border: 1.5px solid var(--muted); border-radius: 21px; display: flex; align-items: center; padding: 0 22px; gap: 15.500px; width: calc(100% + 14px) !important; font-size: 14.9px; width: 100%; }
+.mdetail .att svg { width: 22px; height: 23.800px; flex: none; color: var(--muted); }
+.mdetail h2 + .att { margin-top: 33px; }
+.mdetail .att ~ .body { margin-top: 42px; }
 .mdetail .body { margin-top: 46px; font-size: 12.3px; line-height: 14.4px; color: var(--muted); white-space: pre-wrap; word-wrap: break-word; padding-bottom: 120px; }
 .mdetail .body a { color: var(--accent); word-break: break-all; }
 .confirm { position: absolute; left: 50%; transform: translateX(-50%); bottom: 26px; background: #ff9800; color: #fff; font-weight: 700; font-size: 14.1px; height: 49px; padding: 0 36px; border-radius: 25px; box-shadow: 0 3px 8px rgba(0, 0, 0, .4); white-space: nowrap; z-index: 3; }

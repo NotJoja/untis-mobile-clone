@@ -1,4 +1,6 @@
 // Demo data, taken from the reference screenshots. Used in "Demo" mode (no login).
+// generic placeholder for a sender's profile picture
+const PHOTO = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#8fb8d8"/><circle cx="68" cy="32" r="12" fill="#f6d36b"/><path d="M0 78 30 44 52 70 70 52 100 80V100H0Z" fill="#5f8f5a"/></svg>');
 window.DEMO = {
   school: 'Demo-Gymnasium',
   profile: { name: 'Max Mustermann', username: 'max.mustermann', role: 'Schüler*in', klass: '11c', email: 'max@example.com' },
@@ -57,7 +59,9 @@ window.DEMO = {
       body: 'Liebe Eltern, liebe Schülerinnen und Schüler,\n\nbitte beachten Sie die Terminübersicht im Anhang.\n\nViele Grüße' },
     { id: 5, sender: 'Admin', date: '2026-11-16T19:33:00', subject: 'Allgemeine Information der Schulleitung', attachments: [],
       body: 'Liebe Schulgemeinschaft,\n\nhier steht eine allgemeine Information für alle Schülerinnen, Schüler und Eltern.\n\nMit freundlichen Grüßen\nDie Schulleitung' },
-    { id: 6, sender: 'Ghi', date: '2026-11-16T10:05:00', subject: 'Erinnerung', attachments: [{ name: 'Anhang.pdf' }], body: '' },
+    { id: 6, sender: 'Ghi', date: '2026-11-16T10:05:00', subject: 'Erinnerung', attachments: [{ name: 'Foto.jpg' }], body: '' },
+    { id: 7, sender: 'Jkl', date: '2026-11-17T08:20:00', subject: 'Hinweis zum Schulfest', attachments: [], image: PHOTO,
+      body: 'Liebe Schülerinnen und Schüler,\n\nam Freitag findet das Schulfest statt.\n\nViele Grüße' },
   ],
   unreadMessages: 67,
 

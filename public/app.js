@@ -8,6 +8,11 @@ const MON = ['Jan.', 'Feb.', 'März', 'Apr.', 'Mai', 'Juni', 'Juli', 'Aug.', 'Se
 
 /* ---------------------------------------------------------------- icons */
 const I = (d, vb = '0 0 32 32') => `<svg viewBox="${vb}">${d}</svg>`;
+// document icon with the file extension as label (JPG, PDF, ...)
+const fileIcon = name => {
+  const ext = ((name || '').match(/\.([A-Za-z0-9]{1,4})$/) || [])[1] || 'DOC';
+  return `<svg viewBox="0 0 24 26"><path d="M4.500 13V3.500h9l5.500 5.500v4"/><path d="M13.500 3.500V9H19"/><path d="M4.500 15.500v5.500a1.500 1.500 0 001.500 1.500h1.500"/><text x="7.500" y="24.500" style="font:600 7.600px Roboto,sans-serif;fill:currentColor;stroke:none">${esc(ext.toUpperCase())}</text></svg>`;
+};
 const ICON = {
   chevR: I('<path d="M10 4l11 12-11 12"/>'),
   chevL: I('<path d="M21 4L10 16l11 12"/>'),
@@ -822,7 +827,7 @@ async function viewMessages() {
     const q = msgQuery.toLowerCase();
     const f = msgs.filter(m => !q || [m.sender, m.subject, m.preview, m.body].join(' ').toLowerCase().includes(q))
       .sort((a, b) => b.date.localeCompare(a.date));
-    const row = m => `<a class="msg ${m.read === false ? 'unread' : ''}" href="#/messages/${m.id}"><div class="avatar">${esc((m.sender || '?')[0].toUpperCase())}</div>
+    const row = m => `<a class="msg ${m.read === false ? 'unread' : ''}" href="#/messages/${m.id}"><div class="avatar" ${m.image ? `data-img="${esc(m.image)}"` : ''}>${esc((m.sender || '?')[0].toUpperCase())}</div>
       <div class="mb"><div class="from">${esc(m.sender)}</div><span class="dt">${fmtMsgDate(new Date(m.date))}</span>
       <div class="sub">${esc(m.subject)}</div><div class="pre">${esc(m.preview || (m.body || '').replace(/\s+/g, ' '))}</div>
       ${m.attachments?.length ? `<span class="clip">${ICON.clip}</span>` : ''}</div></a>`;
@@ -831,6 +836,10 @@ async function viewMessages() {
       (a.length ? `<div class="sect">Lesebestätigung erforderlich</div><div class="mlist">${a.map(row).join('')}</div>` : '') +
       (b.length ? `<div class="sect">Meine Mitteilungen</div><div class="mlist">${b.map(row).join('')}</div>` : '') +
       (!f.length ? '<div class="empty">Keine Mitteilungen</div>' : '') + '<div style="height:20px"></div>';
+    // profile pictures of the senders (loaded with the session, falls back to the initial)
+    root.querySelectorAll('.avatar[data-img]').forEach(av => Provider.image(av.dataset.img).then(src => {
+      if (!src || !av.isConnected) return; const im = new Image(); im.onload = () => { av.textContent = ''; av.appendChild(im); }; im.src = src;
+    }).catch(() => {}));
   };
   draw();
   root.querySelector('input').addEventListener('input', e => { msgQuery = e.target.value; draw(); });
@@ -854,7 +863,7 @@ async function viewMessage(id) {
     ${m.parentConfirm ? '<div class="banner" style="background:#d0d2d6;color:#111;font-size:14px;font-weight:500;height:24px;line-height:24px;padding:0 23px;white-space:nowrap;overflow:hidden">Lesebestätigung der Erziehungsberechtigten erforderlich</div>' : '<div class="mdetail"><div class="divider"></div></div>'}
     <div class="scroll mdetail"><div class="pad"><div class="meta"><span class="f">Von <b>${esc(m.sender)}</b></span><span class="r">${stamp}</span></div>
       <h2>${esc(m.subject)}</h2>
-      ${(m.attachments || []).map((a, i) => `<button class="att" data-i="${i}">${ICON.pdf}<span>${esc(a.name || 'Anhang')}</span></button>`).join('')}
+      ${(m.attachments || []).map((a, i) => `<button class="att" data-i="${i}">${fileIcon(a.name)}<span>${esc(a.name || 'Anhang')}</span></button>`).join('')}
       <div class="body">${linkify(m.body || '')}</div></div></div>
     ${m.needsConfirm && !m.parentConfirm ? '<button class="confirm">Lesebestätigung senden</button>' : ''}`;
   wireBack(root);

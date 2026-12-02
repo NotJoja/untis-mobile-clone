@@ -44,6 +44,7 @@ const Demo = {
   async resources(type) { return type === 'CLASS' ? DEMO.classes : DEMO.students; },
   async announcement() { return DEMO.announcement; },
   async messages() { return DEMO.messages; },
+  async image(src) { return src; },
   async message(id) { return DEMO.messages.find(m => m.id === id); },
   async confirmRead(id) { const m = DEMO.messages.find(x => x.id === id); if (m) m.needsConfirm = false; },
   async exams(from, to) { return DEMO.exams.filter(e => parseISO(e.date) >= from && parseISO(e.date) <= to); },
@@ -214,10 +215,21 @@ const Untis = {
   async messages() {
     const j = await this.json('/WebUntis/api/rest/view/v1/messages');
     const norm = m => ({ id: m.id, sender: m.sender?.displayName || m.sender?.name || '', date: m.sentDateTime,
-      subject: m.subject, preview: m.contentPreview || '', read: !!m.isMessageRead,
+      subject: m.subject, preview: m.contentPreview || '', image: m.sender?.imageUrl || m.sender?.profileImageUrl || '', read: !!m.isMessageRead,
       needsConfirm: !!m.requestReadConfirmation && !m.isReadConfirmed,
       attachments: m.hasAttachments ? [{}] : [] });
     return (j.incomingMessages || []).map(norm);
+  },
+  // sender profile pictures need the session: load them natively and hand out a blob URL (cached)
+  _img: {},
+  image(src) {
+    if (!src) return Promise.resolve('');
+    return this._img[src] || (this._img[src] = (async () => {
+      const path = src.replace(/^https?:\/\/[^/]+/, '');
+      const r = await this.raw(path.startsWith('/') ? path : '/' + path);
+      if (!r.ok) throw new Error('image ' + r.status);
+      return URL.createObjectURL(await r.blob());
+    })().catch(e => { delete this._img[src]; throw e; }));
   },
   async message(id) {
     const m = await this.json('/WebUntis/api/rest/view/v1/messages/' + id);
